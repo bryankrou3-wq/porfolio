@@ -288,6 +288,18 @@ section+section{border-top:1px solid var(--border)}
 .veille-modal-close{position:absolute;top:10px;right:14px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--border2);background:rgba(0,0,0,.6);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
 .veille-modal-close:hover{background:var(--accent);color:#000}
 @media(max-width:700px){.veille-modal{padding:.6rem}.veille-preview{height:440px}}
+.tree{padding:1.6rem 1.8rem;color:var(--text)}
+.veille-preview .tree{pointer-events:none;height:100%;overflow:hidden}
+.tree-title{font-family:var(--font-d);font-weight:800;font-size:clamp(1.3rem,2.4vw,1.9rem);letter-spacing:-.02em;margin:0 0 .4rem}
+.tree-meta{font-size:.78rem;color:#888;margin-bottom:1.4rem}
+.tree-branch{margin-bottom:1.6rem}
+.tree-branch h4{font-family:var(--font-d);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 .8rem}
+.tree-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.pearl{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s}
+.pearl:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pearl strong{font-size:.88rem;line-height:1.4}
+.pearl span{font-size:.75rem;color:#888;line-height:1.5}
+.veille-modal-body{height:100%;overflow:auto}
 /* CONTACT */
 .contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem}
 .contact-info h3{font-family:var(--font-d);font-weight:700;font-size:.97rem;margin-bottom:1.3rem}
@@ -858,24 +870,23 @@ footer strong{color:var(--accent)}
     <div class="veille-intro-text">
       <p>Ma veille technologique porte sur <strong style="color:var(--accent)">l’intelligence artificielle au service de la supervision et de la détection des anomalies réseau</strong>.</p>
       <p>Je m’intéresse aux solutions d’observabilité, à l’AIOps, à l’analyse du trafic, à la cybersécurité et à l’automatisation du diagnostic. Ce sujet est directement lié à l’option BTS SIO SISR : administration, supervision et sécurisation des infrastructures.</p>
-      <p>Ma veille est organisée dans un arbre Pearltrees, qui regroupe mes sources, mes articles et mes outils sur l’IA appliquée à la supervision réseau. Clique sur l’aperçu ci-dessous pour l’explorer en grand.</p>
+      <p>Ma veille est présentée sous forme d’arbre : mes sources, mes outils et les articles récents, mis à jour automatiquement chaque jour par un workflow GitHub Actions à partir de flux RSS en français. Clique sur l’aperçu ci-dessous pour l’explorer en grand.</p>
     </div>
     <div class="veille-tools">
       <h4>Sources et outils utilisés</h4>
       <div class="tool-list">
-        <div class="tool-item"><span class="ti">🌳</span><div><strong>Pearltrees</strong> — arbre de veille : sources, articles et outils classés par branches</div></div>
+        <div class="tool-item"><span class="ti">📰</span><div><strong>Google Actualités RSS</strong> — récupération d’articles en français</div></div>
+        <div class="tool-item"><span class="ti">⚙️</span><div><strong>GitHub Actions</strong> — actualisation automatique quotidienne</div></div>
         <div class="tool-item"><span class="ti">📡</span><div><strong>Feedly</strong> — agrégateur de flux RSS (IT-Connect, Le Monde Informatique, ZDNet, CNRS)</div></div>
         <div class="tool-item"><span class="ti">🔗</span><div><strong>HTML / CSS / JavaScript</strong> — affichage intégré au portfolio</div></div>
       </div>
     </div>
   </div>
   <div class="veille-dashboard reveal" style="margin-top:1.5rem">
-    <div class="veille-preview" id="veille-preview" role="button" tabindex="0" aria-label="Ouvrir mon arbre Pearltrees en grand" hidden>
-      <iframe id="veille-preview-frame" title="Aperçu de mon arbre Pearltrees" loading="lazy" tabindex="-1" scrolling="no"></iframe>
+    <div class="veille-preview" id="veille-preview" role="button" tabindex="0" aria-label="Ouvrir mon arbre de veille en grand">
+      <div class="tree" id="tree-preview" aria-hidden="true"></div>
       <span class="veille-expand">⛶ Ouvrir en grand</span>
     </div>
-    <p id="pearl-soon" style="color:#888;font-size:.9rem">Mon arbre Pearltrees sera affiché ici très bientôt.</p>
-    <p class="veille-feedly" style="margin-top:1rem"><a id="pearl-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Voir sur Pearltrees ↗</a></p>
   </div>
 </section>
 
@@ -914,7 +925,7 @@ footer strong{color:var(--accent)}
 <div class="veille-modal" id="veille-modal" hidden>
   <div class="veille-modal-box" role="dialog" aria-modal="true" aria-label="Mon arbre de veille Pearltrees">
     <button type="button" class="veille-modal-close" id="veille-close" aria-label="Fermer">×</button>
-    <iframe id="veille-modal-frame" title="Mon arbre de veille Pearltrees" src="about:blank"></iframe>
+    <div class="veille-modal-body tree" id="tree-modal"></div>
   </div>
 </div>
 
@@ -995,21 +1006,48 @@ document.getElementById('contact-form').addEventListener('submit',e=>{
   note.textContent='Ta messagerie s\u2019ouvre : il reste à cliquer sur Envoyer.';note.style.color='#10b981';
 });
 
-/* VEILLE — arbre Pearltrees : aperçu cliquable, fenêtre par-dessus la page */
+/* VEILLE — arbre de veille : aperçu cliquable, fenêtre par-dessus la page */
 (function(){
-  /* Colle ici l'adresse d'intégration (embed) de ton arbre Pearltrees */
-  const PEARLTREES_EMBED_URL='';
-  /* Adresse publique de ton arbre (lien « Voir sur Pearltrees ») */
-  const PEARLTREES_PAGE_URL='';
-  const prev=document.getElementById('veille-preview'),prevFrame=document.getElementById('veille-preview-frame'),
-        modal=document.getElementById('veille-modal'),frame=document.getElementById('veille-modal-frame'),
-        closeBtn=document.getElementById('veille-close'),soon=document.getElementById('pearl-soon'),link=document.getElementById('pearl-link');
+  const SOURCES=[
+    {t:'IT-Connect',u:'https://www.it-connect.fr',d:'Actualités et tutoriels systèmes, réseaux et cybersécurité'},
+    {t:'Le Monde Informatique',u:'https://www.lemondeinformatique.fr',d:'Actualités IT, rubrique Données & IA'},
+    {t:'ZDNet France',u:'https://www.zdnet.fr',d:'Actualités des technologies et de l’entreprise'},
+    {t:'CNRS Le Journal',u:'https://lejournal.cnrs.fr',d:'Journal thématique du CNRS'}
+  ];
+  const OUTILS=[
+    {t:'Wazuh',u:'https://wazuh.com',d:'SIEM : supervision de sécurité, utilisé en stage'},
+    {t:'Graylog',u:'https://graylog.org',d:'Centralisation et analyse des logs, utilisé en stage'},
+    {t:'Feedly',u:'https://feedly.com',d:'Agrégateur de flux RSS dans lequel je suis mes sources'}
+  ];
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const pearl=o=>'<a class="pearl" href="'+esc(o.u)+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(o.t)+'</strong><span>'+esc(o.d)+'</span></a>';
+  const branch=(titre,items)=>'<div class="tree-branch"><h4>'+titre+'</h4><div class="tree-grid">'+items.map(pearl).join('')+'</div></div>';
+  let articles=[],articlesOk=null,maj='';
+
+  function html(){
+    const art=articlesOk===false?'<p class="tree-meta">Articles momentanément indisponibles.</p>'
+      :articles.length?branch('Articles récents · mis à jour automatiquement',articles):'<p class="tree-meta">Chargement des articles…</p>';
+    return '<h3 class="tree-title">Veille technologique — IA &amp; réseaux</h3>'
+      +'<p class="tree-meta">'+(articles.length+SOURCES.length+OUTILS.length)+' perles'+(maj?' · '+esc(maj):'')+'</p>'
+      +art+branch('Sources suivies',SOURCES)+branch('Outils',OUTILS);
+  }
+  const prev=document.getElementById('veille-preview'),tp=document.getElementById('tree-preview'),
+        modal=document.getElementById('veille-modal'),tm=document.getElementById('tree-modal'),closeBtn=document.getElementById('veille-close');
   if(!prev||!modal)return;
-  if(PEARLTREES_EMBED_URL){prev.hidden=false;prevFrame.src=PEARLTREES_EMBED_URL;if(soon)soon.hidden=true}
-  if(PEARLTREES_PAGE_URL&&link){link.href=PEARLTREES_PAGE_URL;link.hidden=false}
+  function render(){tp.innerHTML=html();tm.innerHTML=html()}
+  render();
+  fetch('./veille.html').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+    const doc=new DOMParser().parseFromString(t,'text/html');
+    articles=Array.from(doc.querySelectorAll('.veille-card')).map(c=>{
+      const a=c.querySelector('h3 a'),s=c.querySelector('.veille-source a'),d=c.querySelector('time');
+      return a?{t:a.textContent.trim(),u:a.href,d:[s?s.textContent.trim():'',d?d.textContent.trim():''].filter(Boolean).join(' · ')}:null;
+    }).filter(Boolean);
+    const pill=Array.from(doc.querySelectorAll('.pill')).map(x=>x.textContent).find(x=>/mise à jour/i.test(x));
+    maj=pill||'';articlesOk=true;render();
+  }).catch(()=>{articlesOk=false;render()});
   let opener=null;
-  function openModal(){opener=document.activeElement;frame.src=PEARLTREES_EMBED_URL;modal.hidden=false;document.body.style.overflow='hidden';closeBtn.focus()}
-  function closeModal(){modal.hidden=true;frame.src='about:blank';document.body.style.overflow='';if(opener&&opener.focus)opener.focus()}
+  function openModal(){opener=document.activeElement;modal.hidden=false;document.body.style.overflow='hidden';closeBtn.focus()}
+  function closeModal(){modal.hidden=true;document.body.style.overflow='';if(opener&&opener.focus)opener.focus()}
   prev.addEventListener('click',openModal);
   prev.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openModal()}});
   closeBtn.addEventListener('click',closeModal);
