@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<meta name="color-scheme" content="dark">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bryan Krou — Portfolio BTS SIO</title>
@@ -605,19 +606,6 @@ footer strong{color:var(--accent)}
       </div>
     </div>
   </div>
-  <div class="cisco-block reveal" style="transition-delay:.15s">
-    <h3>Commandes Cisco — Configuration de base (switch et routeur)</h3>
-    <div class="cisco-grid">
-      <div class="cisco-item"><div class="ci">Réseau</div><strong>Config. initiale</strong>hostname, enable, conf t, no shutdown</div>
-      <div class="cisco-item"><div class="ci">VLAN</div><strong>VLAN</strong>vlan 10, name VLAN_LAN, switchport access</div>
-      <div class="cisco-item"><div class="ci">Route</div><strong>Routage OSPF</strong>router ospf 1, network, area 0</div>
-      <div class="cisco-item"><div class="ci">ACL</div><strong>ACL étendue</strong>access-list 100, permit/deny ip host</div>
-      <div class="cisco-item"><div class="ci">Sec</div><strong>Port-Security</strong>switchport port-security, mac-address sticky</div>
-      <div class="cisco-item"><div class="ci">Trunk</div><strong>Trunk 802.1Q</strong>switchport mode trunk, allowed vlan</div>
-      <div class="cisco-item"><div class="ci">STP</div><strong>Spanning Tree</strong>spanning-tree mode rapid-pvst, priority</div>
-      <div class="cisco-item"><div class="ci">Save</div><strong>Sauvegarde</strong>copy running-config startup-config</div>
-    </div>
-  </div>
 </section>
 
 <!-- CERTIFICATIONS -->
@@ -870,12 +858,13 @@ footer strong{color:var(--accent)}
     <div class="veille-intro-text">
       <p>Ma veille technologique porte sur <strong style="color:var(--accent)">l’intelligence artificielle au service de la supervision et de la détection des anomalies réseau</strong>.</p>
       <p>Je m’intéresse aux solutions d’observabilité, à l’AIOps, à l’analyse du trafic, à la cybersécurité et à l’automatisation du diagnostic. Ce sujet est directement lié à l’option BTS SIO SISR : administration, supervision et sécurisation des infrastructures.</p>
-      <p>Les articles sont actualisés automatiquement par un workflow GitHub Actions à partir de flux RSS en français. La recherche et les filtres sont disponibles dans le tableau de bord ci-dessous.</p>
+      <p>Les articles sont actualisés automatiquement par un workflow GitHub Actions à partir de flux RSS en français. Clique sur l’aperçu ci-dessous pour ouvrir le tableau de bord en grand, avec recherche et filtres. Mes sources sont aussi suivies dans Feedly, classées dans un dossier dédié.</p>
     </div>
     <div class="veille-tools">
       <h4>Sources et outils utilisés</h4>
       <div class="tool-list">
         <div class="tool-item"><span class="ti">📰</span><div><strong>Google Actualités RSS</strong> — récupération d’articles en français</div></div>
+        <div class="tool-item"><span class="ti">📡</span><div><strong>Feedly</strong> — agrégateur de flux RSS (IT-Connect, Le Monde Informatique, ZDNet, CNRS)</div></div>
         <div class="tool-item"><span class="ti">⚙️</span><div><strong>GitHub Actions</strong> — actualisation automatique quotidienne</div></div>
         <div class="tool-item"><span class="ti">🐍</span><div><strong>Python</strong> — filtrage, tri et génération de la page</div></div>
         <div class="tool-item"><span class="ti">🔗</span><div><strong>HTML / CSS / JavaScript</strong> — affichage interactif intégré au portfolio</div></div>
