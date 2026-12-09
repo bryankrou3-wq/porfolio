@@ -858,12 +858,15 @@ footer strong{color:var(--accent)}
     <div class="veille-intro-text">
       <p>Ma veille technologique porte sur <strong style="color:var(--accent)">l’intelligence artificielle au service de la supervision et de la détection des anomalies réseau</strong>.</p>
       <p>Je m’intéresse aux solutions d’observabilité, à l’AIOps, à l’analyse du trafic, à la cybersécurité et à l’automatisation du diagnostic. Ce sujet est directement lié à l’option BTS SIO SISR : administration, supervision et sécurisation des infrastructures.</p>
-      <p>Je suis ma veille dans Feedly, qui regroupe mes sources (IT-Connect, Le Monde Informatique, ZDNet, CNRS) dans un dossier dédié et se met à jour automatiquement. Clique sur l’aperçu ci-dessous pour l’ouvrir en grand.</p>
+      <p>Les articles sont actualisés automatiquement par un workflow GitHub Actions à partir de flux RSS en français. Clique sur l’aperçu ci-dessous pour ouvrir le tableau de bord en grand, avec recherche et filtres. Mes sources sont aussi suivies dans Feedly, classées dans un dossier dédié.</p>
     </div>
     <div class="veille-tools">
       <h4>Sources et outils utilisés</h4>
       <div class="tool-list">
+        <div class="tool-item"><span class="ti">📰</span><div><strong>Google Actualités RSS</strong> — récupération d’articles en français</div></div>
         <div class="tool-item"><span class="ti">📡</span><div><strong>Feedly</strong> — agrégateur de flux RSS (IT-Connect, Le Monde Informatique, ZDNet, CNRS)</div></div>
+        <div class="tool-item"><span class="ti">⚙️</span><div><strong>GitHub Actions</strong> — actualisation automatique quotidienne</div></div>
+        <div class="tool-item"><span class="ti">🐍</span><div><strong>Python</strong> — filtrage, tri et génération de la page</div></div>
         <div class="tool-item"><span class="ti">🔗</span><div><strong>HTML / CSS / JavaScript</strong> — affichage interactif intégré au portfolio</div></div>
       </div>
     </div>
@@ -874,7 +877,7 @@ footer strong{color:var(--accent)}
   </div>
   <div class="veille-dashboard reveal" style="margin-top:1.5rem">
     <div class="veille-preview" id="veille-preview" role="button" tabindex="0" aria-label="Ouvrir ma veille technologique en grand">
-      <iframe src="https://feedly.com/i/collection/content/user/06de1be2-d939-46a2-8402-8b00177250be/category/2e0b55c7-6645-4401-b010-65c0c3f8c387" title="Aperçu de ma veille dans Feedly" loading="lazy" tabindex="-1" scrolling="no"></iframe>
+      <iframe src="./veille.html" title="Aperçu de ma veille technologique" loading="lazy" tabindex="-1" scrolling="no"></iframe>
       <span class="veille-expand">⛶ Ouvrir en grand</span>
     </div>
   </div>
@@ -913,9 +916,9 @@ footer strong{color:var(--accent)}
 </footer>
 
 <div class="veille-modal" id="veille-modal" hidden>
-  <div class="veille-modal-box" role="dialog" aria-modal="true" aria-label="Ma veille dans Feedly">
+  <div class="veille-modal-box" role="dialog" aria-modal="true" aria-label="Ma veille technologique">
     <button type="button" class="veille-modal-close" id="veille-close" aria-label="Fermer">×</button>
-    <iframe id="veille-modal-frame" title="Ma veille dans Feedly" src="about:blank"></iframe>
+    <iframe id="veille-modal-frame" title="Ma veille technologique" src="about:blank"></iframe>
   </div>
 </div>
 
@@ -1002,7 +1005,7 @@ document.getElementById('contact-form').addEventListener('submit',e=>{
         frame=document.getElementById('veille-modal-frame'),closeBtn=document.getElementById('veille-close');
   if(!prev||!modal)return;
   let opener=null;
-  function openModal(){opener=document.activeElement;frame.src='https://feedly.com/i/collection/content/user/06de1be2-d939-46a2-8402-8b00177250be/category/2e0b55c7-6645-4401-b010-65c0c3f8c387';modal.hidden=false;document.body.style.overflow='hidden';closeBtn.focus()}
+  function openModal(){opener=document.activeElement;frame.src='./veille.html';modal.hidden=false;document.body.style.overflow='hidden';closeBtn.focus()}
   function closeModal(){modal.hidden=true;frame.src='about:blank';document.body.style.overflow='';if(opener&&opener.focus)opener.focus()}
   prev.addEventListener('click',openModal);
   prev.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openModal()}});
