@@ -858,28 +858,24 @@ footer strong{color:var(--accent)}
     <div class="veille-intro-text">
       <p>Ma veille technologique porte sur <strong style="color:var(--accent)">l’intelligence artificielle au service de la supervision et de la détection des anomalies réseau</strong>.</p>
       <p>Je m’intéresse aux solutions d’observabilité, à l’AIOps, à l’analyse du trafic, à la cybersécurité et à l’automatisation du diagnostic. Ce sujet est directement lié à l’option BTS SIO SISR : administration, supervision et sécurisation des infrastructures.</p>
-      <p>Les articles sont actualisés automatiquement par un workflow GitHub Actions à partir de flux RSS en français. Clique sur l’aperçu ci-dessous pour ouvrir le tableau de bord en grand, avec recherche et filtres. Mes sources sont aussi suivies dans Feedly, classées dans un dossier dédié.</p>
+      <p>Ma veille est organisée dans un arbre Pearltrees, qui regroupe mes sources, mes articles et mes outils sur l’IA appliquée à la supervision réseau. Clique sur l’aperçu ci-dessous pour l’explorer en grand.</p>
     </div>
     <div class="veille-tools">
       <h4>Sources et outils utilisés</h4>
       <div class="tool-list">
-        <div class="tool-item"><span class="ti">📰</span><div><strong>Google Actualités RSS</strong> — récupération d’articles en français</div></div>
+        <div class="tool-item"><span class="ti">🌳</span><div><strong>Pearltrees</strong> — arbre de veille : sources, articles et outils classés par branches</div></div>
         <div class="tool-item"><span class="ti">📡</span><div><strong>Feedly</strong> — agrégateur de flux RSS (IT-Connect, Le Monde Informatique, ZDNet, CNRS)</div></div>
-        <div class="tool-item"><span class="ti">⚙️</span><div><strong>GitHub Actions</strong> — actualisation automatique quotidienne</div></div>
-        <div class="tool-item"><span class="ti">🐍</span><div><strong>Python</strong> — filtrage, tri et génération de la page</div></div>
-        <div class="tool-item"><span class="ti">🔗</span><div><strong>HTML / CSS / JavaScript</strong> — affichage interactif intégré au portfolio</div></div>
+        <div class="tool-item"><span class="ti">🔗</span><div><strong>HTML / CSS / JavaScript</strong> — affichage intégré au portfolio</div></div>
       </div>
     </div>
   </div>
-  <div class="veille-feedly reveal">
-    <a class="btn-primary" href="https://feedly.com/i/collection/content/user/06de1be2-d939-46a2-8402-8b00177250be/category/2e0b55c7-6645-4401-b010-65c0c3f8c387" target="_blank" rel="noopener noreferrer">Ouvrir ma veille sur Feedly ↗</a>
-    <span>Mes sources sont aussi suivies dans Feedly, classées par dossier.</span>
-  </div>
   <div class="veille-dashboard reveal" style="margin-top:1.5rem">
-    <div class="veille-preview" id="veille-preview" role="button" tabindex="0" aria-label="Ouvrir ma veille technologique en grand">
-      <iframe src="./veille.html" title="Aperçu de ma veille technologique" loading="lazy" tabindex="-1" scrolling="no"></iframe>
+    <div class="veille-preview" id="veille-preview" role="button" tabindex="0" aria-label="Ouvrir mon arbre Pearltrees en grand" hidden>
+      <iframe id="veille-preview-frame" title="Aperçu de mon arbre Pearltrees" loading="lazy" tabindex="-1" scrolling="no"></iframe>
       <span class="veille-expand">⛶ Ouvrir en grand</span>
     </div>
+    <p id="pearl-soon" style="color:#888;font-size:.9rem">Mon arbre Pearltrees sera affiché ici très bientôt.</p>
+    <p class="veille-feedly" style="margin-top:1rem"><a id="pearl-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Voir sur Pearltrees ↗</a></p>
   </div>
 </section>
 
@@ -916,9 +912,9 @@ footer strong{color:var(--accent)}
 </footer>
 
 <div class="veille-modal" id="veille-modal" hidden>
-  <div class="veille-modal-box" role="dialog" aria-modal="true" aria-label="Ma veille technologique">
+  <div class="veille-modal-box" role="dialog" aria-modal="true" aria-label="Mon arbre de veille Pearltrees">
     <button type="button" class="veille-modal-close" id="veille-close" aria-label="Fermer">×</button>
-    <iframe id="veille-modal-frame" title="Ma veille technologique" src="about:blank"></iframe>
+    <iframe id="veille-modal-frame" title="Mon arbre de veille Pearltrees" src="about:blank"></iframe>
   </div>
 </div>
 
@@ -999,13 +995,20 @@ document.getElementById('contact-form').addEventListener('submit',e=>{
   note.textContent='Ta messagerie s\u2019ouvre : il reste à cliquer sur Envoyer.';note.style.color='#10b981';
 });
 
-/* VEILLE — aperçu cliquable, fenêtre par-dessus la page */
+/* VEILLE — arbre Pearltrees : aperçu cliquable, fenêtre par-dessus la page */
 (function(){
-  const prev=document.getElementById('veille-preview'),modal=document.getElementById('veille-modal'),
-        frame=document.getElementById('veille-modal-frame'),closeBtn=document.getElementById('veille-close');
+  /* Colle ici l'adresse d'intégration (embed) de ton arbre Pearltrees */
+  const PEARLTREES_EMBED_URL='';
+  /* Adresse publique de ton arbre (lien « Voir sur Pearltrees ») */
+  const PEARLTREES_PAGE_URL='';
+  const prev=document.getElementById('veille-preview'),prevFrame=document.getElementById('veille-preview-frame'),
+        modal=document.getElementById('veille-modal'),frame=document.getElementById('veille-modal-frame'),
+        closeBtn=document.getElementById('veille-close'),soon=document.getElementById('pearl-soon'),link=document.getElementById('pearl-link');
   if(!prev||!modal)return;
+  if(PEARLTREES_EMBED_URL){prev.hidden=false;prevFrame.src=PEARLTREES_EMBED_URL;if(soon)soon.hidden=true}
+  if(PEARLTREES_PAGE_URL&&link){link.href=PEARLTREES_PAGE_URL;link.hidden=false}
   let opener=null;
-  function openModal(){opener=document.activeElement;frame.src='./veille.html';modal.hidden=false;document.body.style.overflow='hidden';closeBtn.focus()}
+  function openModal(){opener=document.activeElement;frame.src=PEARLTREES_EMBED_URL;modal.hidden=false;document.body.style.overflow='hidden';closeBtn.focus()}
   function closeModal(){modal.hidden=true;frame.src='about:blank';document.body.style.overflow='';if(opener&&opener.focus)opener.focus()}
   prev.addEventListener('click',openModal);
   prev.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openModal()}});
