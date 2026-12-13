@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bryan Krou — Portfolio BTS SIO</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist+Mono:wght@400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -13,7 +13,7 @@
   --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
   --accent:#f4f4f5;--accent2:#a1a1aa;--tint:#7c9bb3;--accent3:#10b981;--accent4:#f59e0b;
   --text:#f0f0f0;--muted:#777;--muted2:#444;
-  --font-d:'Syne',sans-serif;--font-b:'DM Sans',sans-serif;
+  --font-d:'Newsreader',Georgia,serif;--font-b:'DM Sans',sans-serif;--font-m:'Geist Mono',ui-monospace,Menlo,monospace;
 }
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--font-b);font-size:16px;line-height:1.7;overflow-x:hidden}
@@ -445,6 +445,29 @@ body::before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;
 #term input{flex:1;background:transparent;border:none;outline:none;color:#fff;font:inherit;caret-color:#10b981}
 @media(max-width:640px){#term-btn{left:14px;bottom:14px}#to-top{right:14px;bottom:14px}#term{left:14px;bottom:66px}}
 @media(prefers-reduced-motion:reduce){.e5-x{transform:scale(1);transition:none}.tilt,.magnet{transition:none}#intro{display:none}}
+
+/* ===== Style typographique type "Shield Swap" ===== */
+body{font-synthesis:none}
+/* Titres : serif fine, sans gras */
+.hero-title,.section-title,.veille-sub h3,h1,h2,h3,h4,.nav-logo,.profil-name,.hero-stat .num,.e5-stat .n,.avatar-circle,.profil-avatar{font-weight:400!important;letter-spacing:-.02em}
+.hero-title{letter-spacing:-.035em;line-height:1.02}
+.nav-logo{font-size:1.45rem;letter-spacing:-.01em}
+/* Nav : mono en majuscules */
+.nav-links a{font-family:var(--font-m);font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#d4d4d8;padding:.45rem .75rem}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:transparent}
+.nav-links a.active{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.nav-links a.nav-contact-btn{background:#fff!important;color:#000!important;border-radius:6px;padding:.6rem 1.1rem;margin-left:.6rem;text-decoration:none}
+.nav-links a.nav-contact-btn:hover{background:#e4e4e7!important;opacity:1}
+/* Petits libellés en mono */
+.section-label,.hero-tag,.hero-stat .lbl,.stage-year,.stage-year-label,.profil-meta-label,.skill-tag,.stage-tag,.projet-tag,.e5-table tr.grp td,.stage-sub-block h4,.hero-type,.veille-sub .n,#term-btn,#term{font-family:var(--font-m)}
+.section-label,.hero-tag{font-weight:600;letter-spacing:.08em}
+/* Boutons : blanc plein ou contour, mono majuscules */
+.btn-primary,.btn-ghost,.btn-cv,.btn-pdf,.e5-pdf-btn,.submit-btn{font-family:var(--font-m)!important;font-size:.74rem!important;font-weight:500!important;letter-spacing:.06em;text-transform:uppercase;border-radius:6px!important;padding:14px 24px;transition:background .2s,color .2s,border-color .2s,transform .2s;box-shadow:none}
+.btn-primary,.submit-btn{background:#fff;color:#000;border:1px solid #fff}
+.btn-primary:hover,.submit-btn:hover{background:#e4e4e7;opacity:1;transform:translateY(-1px);box-shadow:none}
+.btn-ghost,.btn-cv,.btn-pdf,.e5-pdf-btn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28)}
+.btn-ghost:hover,.btn-cv:hover,.btn-pdf:hover,.e5-pdf-btn:hover{background:#fff;color:#000;border-color:#fff;transform:translateY(-1px)}
+.btn-pdf,.e5-pdf-btn{padding:9px 14px}
 </style>
 <script>
 function badgeFallback(img){
