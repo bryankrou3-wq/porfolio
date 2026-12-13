@@ -1059,13 +1059,13 @@ function badgeFallback(img){
       <div>
         <p>Ma veille porte sur <strong>l’intelligence artificielle au service de la supervision et de la détection des anomalies réseau</strong> : observabilité, AIOps, analyse du trafic, cybersécurité et automatisation du diagnostic.</p>
         <p>Ce sujet est directement lié à l’option SISR : administration, supervision et sécurisation des infrastructures.</p>
-        <p>J’ai organisé ma veille en <span class="hl">3 collections Pearltrees</span> : la collection principale avec mes sources, « Articles clés » avec 5 articles de référence sur l’AIOps, l’observabilité et la détection d’anomalies, et « Outils ».</p>
+        <p>Mon arbre Pearltrees présente en premier <span class="hl">une vidéo et mes articles de référence</span> sur l’AIOps, l’observabilité et la détection d’anomalies, puis trois collections : « Sources (flux RSS) », « Outils » (Graylog, Wazuh, Zabbix) et « Articles clés ».</p>
       </div>
       <div>
         <h4 style="font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem">Sources et outils utilisés</h4>
         <div class="tool-list">
-          <div class="tool-item"><span class="ti">🌳</span><div><strong>Pearltrees</strong> — arbre de veille en 3 collections</div></div>
-          <div class="tool-item"><span class="ti">📡</span><div><strong>Feedly</strong> — flux RSS</div></div>
+          <div class="tool-item"><span class="ti">🌳</span><div><strong>Pearltrees</strong> — vidéo, articles de référence, sources et outils</div></div>
+          <div class="tool-item"><span class="ti">📡</span><div><strong>Feedly</strong> — flux RSS, repris chaque jour sur la page « Derniers articles »</div></div>
         </div>
         <div class="veille-chips"><span class="veille-chip">IT-Connect</span><span class="veille-chip">Le Monde Informatique</span><span class="veille-chip">ZDNet</span><span class="veille-chip">CNRS</span></div>
       </div>
@@ -1073,9 +1073,9 @@ function badgeFallback(img){
   </div>
   <div class="veille-card2 reveal">
     <div class="veille-sub"><span class="n">02</span><h3>Pearltrees — Arbre de veille</h3></div>
-    <p>Mon arbre de veille Pearltrees centralise et organise visuellement mes ressources sur l’IA appliquée à la supervision et à la détection d’anomalies réseau. Explore les branches pour découvrir mes sources, mes articles clés et mes outils.</p>
+    <p>Mon arbre de veille Pearltrees centralise et organise visuellement mes ressources sur l’IA appliquée à la supervision et à la détection d’anomalies réseau. Tu y trouves une vidéo, mes articles de référence, mes sources et mes outils.</p>
     <div class="veille-preview" id="veille-preview" role="button" tabindex="0" aria-label="Ouvrir mon arbre de veille Pearltrees en grand">
-      <iframe src="https://www.pearltrees.com/bryanprt/veille-technologique-reseaux/id111452725?embed=2&d=202612131324" title="Aperçu de mon arbre de veille Pearltrees" loading="lazy" tabindex="-1" scrolling="no"></iframe>
+      <iframe src="https://www.pearltrees.com/bryanprt/veille-technologique-reseaux/id111452725?embed=2&d=202612132315" title="Aperçu de mon arbre de veille Pearltrees" loading="lazy" tabindex="-1" scrolling="no"></iframe>
       <span class="veille-expand">⛶ Ouvrir en grand</span>
     </div>
     <div class="veille-ext"><a href="https://www.pearltrees.com/bryanprt/veille-technologique-reseaux/id111452725" target="_blank" rel="noopener noreferrer">↗ Voir sur Pearltrees</a><a href="veille.html" target="_blank" rel="noopener">↗ Derniers articles (mis à jour chaque jour)</a></div>
@@ -1282,7 +1282,7 @@ document.querySelectorAll('.hero-stats').forEach(el=>cObs.observe(el));
         frame=document.getElementById('veille-modal-frame'),closeBtn=document.getElementById('veille-close');
   if(!prev||!modal)return;
   let opener=null;
-  function openModal(){opener=document.activeElement;frame.src='https://www.pearltrees.com/bryanprt/veille-technologique-reseaux/id111452725?embed=2&d=202612131324';modal.hidden=false;document.body.style.overflow='hidden';closeBtn.focus()}
+  function openModal(){opener=document.activeElement;frame.src='https://www.pearltrees.com/bryanprt/veille-technologique-reseaux/id111452725?embed=2&d=202612132315';modal.hidden=false;document.body.style.overflow='hidden';closeBtn.focus()}
   function closeModal(){modal.hidden=true;frame.src='about:blank';document.body.style.overflow='';if(opener&&opener.focus)opener.focus()}
   prev.addEventListener('click',openModal);
   prev.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openModal()}});
