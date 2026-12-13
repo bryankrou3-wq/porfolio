@@ -39,7 +39,7 @@ jobs:
             echo "Aucun changement d'article."
           else
             git commit -m "Mise à jour automatique de la veille IA réseau"
-            git pull --rebase -X theirs origin main
+            git pull --rebase -X theirs origin "$GITHUB_REF_NAME"
             git push
             echo "new=true" >> "$GITHUB_OUTPUT"
           fi
