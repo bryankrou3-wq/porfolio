@@ -25,12 +25,12 @@ FEEDS = {
     "ZDNet": "https://www.zdnet.fr/feeds/rss/actualites/",
     "CNRS": "https://www.cnrs.fr/fr/rss.xml",
 }
-# Un article doit parler du sujet de la veille pour être retenu.
-TOPIC_WORDS = (
-    "aiops", "supervision", "observabilit", "anomal", "monitoring", "zabbix",
-    "réseau", "reseau", "trafic", "sécurité", "cyber", "détection", "detection",
-    "intelligence artificielle", " ia ", "l'ia", "l’ia", "automatis", " soc ", "siem",
-)
+# Un article est retenu s'il parle directement de supervision / anomalies,
+# ou s'il relie l'IA au réseau ou à la sécurité.
+STRONG_WORDS = ("aiops", "supervision", "observabilit", "anomal", "monitoring", "zabbix", "siem", " soc ")
+AI_WORDS = ("intelligence artificielle", " ia ", "l'ia", "l’ia", "machine learning", "agents ia", "agent ia")
+INFRA_WORDS = ("réseau", "reseau", "trafic", "cyber", "sécurité", "securite", "détection", "detection", "attaque", "menace")
+MAX_PER_SOURCE = 4
 RSS_BASE = "https://news.google.com/rss/search?q={query}&hl=fr&gl=FR&ceid=FR:fr"
 
 FRENCH_WORDS = {
@@ -92,7 +92,9 @@ def is_french(title, description):
 
 def on_topic(title, description):
     value = " " + re.sub(r"<[^>]+>", " ", unescape(title + " " + description)).lower() + " "
-    return any(word in value for word in TOPIC_WORDS)
+    if any(word in value for word in STRONG_WORDS):
+        return True
+    return any(w in value for w in AI_WORDS) and any(w in value for w in INFRA_WORDS)
 
 def main():
     items, seen = [], set()
@@ -137,7 +139,13 @@ def main():
             print(f"Flux indisponible pour {query!r}: {exc}")
 
     items.sort(key=lambda item: item["date"], reverse=True)
-    items = items[:MAX_ITEMS]
+    per_source, kept = {}, []
+    for item in items:
+        n = per_source.get(item["source"], 0)
+        if n < MAX_PER_SOURCE:
+            per_source[item["source"]] = n + 1
+            kept.append(item)
+    items = kept[:MAX_ITEMS]
     generated = datetime.now(timezone.utc).strftime("%d/%m/%Y à %H:%M UTC")
 
     cards = []
