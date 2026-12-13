@@ -10,10 +10,11 @@ import xml.etree.ElementTree as ET
 
 # Recherches en français uniquement : Google Actualités RSS configuré sur France/français.
 QUERIES = [
-    '"intelligence artificielle" supervision réseau when:30d',
-    '"IA" détection anomalies réseau when:30d',
-    '"AIOps" réseau observabilité when:30d',
-    '"intelligence artificielle" trafic réseau automatisation when:30d',
+    '"intelligence artificielle" supervision réseau when:60d',
+    'IA "détection d\'anomalies" réseau when:60d',
+    'AIOps supervision when:60d',
+    'AIOps observabilité when:60d',
+    'IA supervision informatique anomalies when:60d',
 ]
 MAX_ITEMS = 12
 # Mêmes sources que dans Feedly : flux RSS lus directement.
@@ -27,9 +28,15 @@ FEEDS = {
 }
 # Sujet : l'IA dans la supervision et la détection des anomalies réseau.
 # Retenu s'il parle de supervision / anomalies, ou s'il relie l'IA au réseau ou à la détection.
-STRONG_WORDS = ("aiops", "observabilit", "anomal", "supervision", "monitoring", "zabbix")
-AI_WORDS = ("intelligence artificielle", " ia ", "l'ia", "l’ia", "machine learning", "agents ia", "agent ia")
-INFRA_WORDS = ("réseau", "reseau", "trafic", "détection", "detection", "intrusion", "siem", " soc ", "panne", "incident")
+# Le titre doit contenir un de ces mots...
+TOPIC_TITLE = ("aiops", "observabilit", "anomal", "supervision", "monitoring", "zabbix",
+               "détection d'intrusion", "détection des intrusions", "trafic réseau", "ndr")
+# ...et l'article doit parler d'IA.
+AI_WORDS = ("intelligence artificielle", " ia ", "l'ia", "l’ia", " ia,", " ia.", "machine learning",
+            "apprentissage automatique", "aiops", "agentique", "agents ia", "agent ia")
+# Hors sujet : superviser l'IA elle-même, vidéosurveillance, fraude bancaire.
+EXCLUDE = ("supervision de l'ia", "supervision de l’ia", "superviser l'ia", "superviser l’ia",
+           "vidéo", "fraude", "santé", "médical")
 MAX_PER_SOURCE = 4
 RSS_BASE = "https://news.google.com/rss/search?q={query}&hl=fr&gl=FR&ceid=FR:fr"
 
@@ -91,10 +98,14 @@ def is_french(title, description):
     return title_en == 0 and (title_fr >= 2 or (title_has_accent and combined_fr >= 2))
 
 def on_topic(title, description):
-    value = " " + re.sub(r"<[^>]+>", " ", unescape(title + " " + description)).lower() + " "
-    if any(word in value for word in STRONG_WORDS):
-        return True
-    return any(w in value for w in AI_WORDS) and any(w in value for w in INFRA_WORDS)
+    """Strict : le TITRE doit parler de supervision / anomalies, avec de l'IA."""
+    t = " " + re.sub(r"<[^>]+>", " ", unescape(title)).lower() + " "
+    full = t + " " + re.sub(r"<[^>]+>", " ", unescape(description)).lower() + " "
+    if any(x in t for x in EXCLUDE):
+        return False
+    if not any(w in t for w in TOPIC_TITLE):
+        return False
+    return any(w in full for w in AI_WORDS) or any(w in t for w in ("aiops", "observabilit"))
 
 def main():
     items, seen = [], set()
