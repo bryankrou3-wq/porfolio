@@ -30,7 +30,7 @@ FEEDS = {
 # Retenu s'il parle de supervision / anomalies, ou s'il relie l'IA au réseau ou à la détection.
 # Le titre doit contenir un de ces mots...
 TOPIC_TITLE = ("aiops", "observabilit", "anomal", "supervision", "monitoring", "zabbix",
-               "détection d'intrusion", "détection des intrusions", "trafic réseau", "ndr")
+               "détection d'intrusion", "détection des intrusions", "trafic réseau", " ndr ")
 # ...et l'article doit parler d'IA.
 AI_WORDS = ("intelligence artificielle", " ia ", "l'ia", "l’ia", " ia,", " ia.", "machine learning",
             "apprentissage automatique", "aiops", "agentique", "agents ia", "agent ia")
@@ -149,7 +149,21 @@ def main():
         except Exception as exc:
             print(f"Flux indisponible pour {query!r}: {exc}")
 
+    # Historique : les articles retenus les jours précédents restent (90 jours max),
+    # pour que la page ne se vide pas les jours sans nouveauté.
+    import json, os
+    from datetime import timedelta
+    limit = (datetime.now(timezone.utc) - timedelta(days=90)).strftime("%Y-%m-%d")
+    if os.path.exists("veille-data.json"):
+        with open("veille-data.json", encoding="utf-8") as f:
+            for old in json.load(f):
+                if old["link"] not in seen and old.get("date", "") >= limit and on_topic(old["title"], old.get("summary", "")):
+                    seen.add(old["link"])
+                    items.append(old)
+    items = [i for i in items if i.get("date", "") >= limit]
     items.sort(key=lambda item: item["date"], reverse=True)
+    with open("veille-data.json", "w", encoding="utf-8") as f:
+        json.dump(items[:60], f, ensure_ascii=False, indent=1)
     per_source, kept = {}, []
     for item in items:
         n = per_source.get(item["source"], 0)
