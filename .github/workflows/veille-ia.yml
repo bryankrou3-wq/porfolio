@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   update-watch:
@@ -25,6 +26,7 @@ jobs:
       - name: Générer la veille depuis les flux RSS
         run: python scripts/update_veille.py
       - name: Enregistrer la mise à jour
+        id: save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -34,4 +36,18 @@ jobs:
           else
             git commit -m "Mise à jour automatique de la veille IA réseau"
             git push
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Notifier les nouveaux articles
+        if: steps.save.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Veille : nouveaux articles"
+          NUM=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number')
+          BODY="Nouveaux articles le $(date +%d/%m/%Y) : https://bryankrou3-wq.github.io/porfolio/veille.html"
+          if [ -z "$NUM" ]; then
+            gh issue create --title "$TITLE" --body "$BODY"
+          else
+            gh issue comment "$NUM" --body "$BODY"
           fi
