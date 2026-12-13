@@ -15,7 +15,22 @@ QUERIES = [
     '"AIOps" réseau observabilité when:30d',
     '"intelligence artificielle" trafic réseau automatisation when:30d',
 ]
-MAX_ITEMS = 8
+MAX_ITEMS = 12
+# Mêmes sources que dans Feedly : flux RSS lus directement.
+FEEDS = {
+    "IT-Connect": "https://www.it-connect.fr/feed/",
+    "Le Monde Informatique": "https://www.lemondeinformatique.fr/flux/donnees-ia.xml",
+    "Le Monde Informatique (Cybersécurité)": "https://www.lemondeinformatique.fr/flux/cybersecurite-conformite.xml",
+    "Le Monde Informatique (Infrastructure)": "https://www.lemondeinformatique.fr/flux/infrastructure-cloud.xml",
+    "ZDNet": "https://www.zdnet.fr/feeds/rss/actualites/",
+    "CNRS": "https://www.cnrs.fr/fr/rss.xml",
+}
+# Sujet : l'IA dans la supervision et la détection des anomalies réseau.
+# Retenu s'il parle de supervision / anomalies, ou s'il relie l'IA au réseau ou à la détection.
+STRONG_WORDS = ("aiops", "observabilit", "anomal", "supervision", "monitoring", "zabbix")
+AI_WORDS = ("intelligence artificielle", " ia ", "l'ia", "l’ia", "machine learning", "agents ia", "agent ia")
+INFRA_WORDS = ("réseau", "reseau", "trafic", "détection", "detection", "intrusion", "siem", " soc ", "panne", "incident")
+MAX_PER_SOURCE = 4
 RSS_BASE = "https://news.google.com/rss/search?q={query}&hl=fr&gl=FR&ceid=FR:fr"
 
 FRENCH_WORDS = {
@@ -32,6 +47,9 @@ ENGLISH_WORDS = {
 
 def fetch_feed(query):
     url = RSS_BASE.format(query=quote(query))
+    return fetch_url(url)
+
+def fetch_url(url):
     req = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; PortfolioTechWatch/1.0)"})
     with urlopen(req, timeout=25) as response:
         data = response.read()
@@ -72,15 +90,39 @@ def is_french(title, description):
     title_has_accent = any(c in title_plain for c in "àâçéèêëîïôùûüÿœ")
     return title_en == 0 and (title_fr >= 2 or (title_has_accent and combined_fr >= 2))
 
+def on_topic(title, description):
+    value = " " + re.sub(r"<[^>]+>", " ", unescape(title + " " + description)).lower() + " "
+    if any(word in value for word in STRONG_WORDS):
+        return True
+    return any(w in value for w in AI_WORDS) and any(w in value for w in INFRA_WORDS)
+
 def main():
     items, seen = [], set()
+    for name, url in FEEDS.items():
+        try:
+            found = 0
+            for item in fetch_url(url):
+                link, title = text(item, "link"), text(item, "title")
+                description = text(item, "description")
+                if not link or not title or link in seen or not on_topic(title, description):
+                    continue
+                seen.add(link)
+                found += 1
+                items.append({
+                    "title": title, "link": link, "source": name.split(" (")[0],
+                    "source_url": "", "date": parse_date(text(item, "pubDate")),
+                    "summary": clean_summary(description),
+                })
+            print(f"{name} : {found} article(s) retenu(s)")
+        except Exception as exc:
+            print(f"Flux indisponible pour {name}: {exc}")
     for query in QUERIES:
         try:
             for item in fetch_feed(query):
                 link = text(item, "link")
                 title = text(item, "title")
                 description = text(item, "description")
-                if not link or not title or link in seen or not is_french(title, description):
+                if not link or not title or link in seen or not is_french(title, description) or not on_topic(title, description):
                     continue
                 seen.add(link)
                 source_node = item.find("source")
@@ -97,7 +139,13 @@ def main():
             print(f"Flux indisponible pour {query!r}: {exc}")
 
     items.sort(key=lambda item: item["date"], reverse=True)
-    items = items[:MAX_ITEMS]
+    per_source, kept = {}, []
+    for item in items:
+        n = per_source.get(item["source"], 0)
+        if n < MAX_PER_SOURCE:
+            per_source[item["source"]] = n + 1
+            kept.append(item)
+    items = kept[:MAX_ITEMS]
     generated = datetime.now(timezone.utc).strftime("%d/%m/%Y à %H:%M UTC")
 
     cards = []
@@ -191,7 +239,7 @@ h3{{font-size:1rem;line-height:1.5;margin:13px 0 9px}}h3 a{{color:#f5f1fa;text-d
 <div class="eyebrow">Veille technologique · BTS SIO SISR</div>
 <h1>L’intelligence artificielle au service de la supervision et de la détection des anomalies réseau</h1>
 <p class="lead">Articles récents en français sur la supervision intelligente, l’analyse du trafic, la détection d’anomalies, l’observabilité, l’AIOps et la cybersécurité. Recherche, filtres thématiques et accès direct aux sources.</p>
-<div class="pills"><span class="pill">{len(items)} articles</span><span class="pill">Dernière mise à jour : {generated}</span><span class="pill">RSS français · Google Actualités</span></div>
+<div class="pills"><span class="pill">{len(items)} articles</span><span class="pill">Dernière mise à jour : {generated}</span><span class="pill">Flux RSS : IT-Connect, Le Monde Informatique, ZDNet, CNRS, Google Actualités</span></div>
 </header>
 <div class="toolbar" role="search" aria-label="Recherche dans la veille">
 <input id="search" type="search" placeholder="Rechercher un article, une source, un mot-clé…" aria-label="Rechercher">
