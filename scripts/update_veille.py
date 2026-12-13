@@ -25,11 +25,11 @@ FEEDS = {
     "ZDNet": "https://www.zdnet.fr/feeds/rss/actualites/",
     "CNRS": "https://www.cnrs.fr/fr/rss.xml",
 }
-# Un article est retenu s'il parle directement de supervision / anomalies,
-# ou s'il relie l'IA au réseau ou à la sécurité.
-STRONG_WORDS = ("aiops", "supervision", "observabilit", "anomal", "monitoring", "zabbix", "siem", " soc ")
+# Sujet : l'IA dans la supervision et la détection des anomalies réseau.
+# Retenu s'il parle de supervision / anomalies, ou s'il relie l'IA au réseau ou à la détection.
+STRONG_WORDS = ("aiops", "observabilit", "anomal", "supervision", "monitoring", "zabbix")
 AI_WORDS = ("intelligence artificielle", " ia ", "l'ia", "l’ia", "machine learning", "agents ia", "agent ia")
-INFRA_WORDS = ("réseau", "reseau", "trafic", "cyber", "sécurité", "securite", "détection", "detection", "attaque", "menace")
+INFRA_WORDS = ("réseau", "reseau", "trafic", "détection", "detection", "intrusion", "siem", " soc ", "panne", "incident")
 MAX_PER_SOURCE = 4
 RSS_BASE = "https://news.google.com/rss/search?q={query}&hl=fr&gl=FR&ceid=FR:fr"
 
