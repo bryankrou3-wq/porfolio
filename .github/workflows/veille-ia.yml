@@ -28,7 +28,10 @@ jobs:
         with:
           python-version: "3.x"
       - name: Générer la veille depuis les flux RSS
-        run: python scripts/update_veille.py
+        run: |
+          # Pause pendant l'oral : la page reste identique jusqu'au 15/12/2026.
+          if [ "$(date -u +%Y%m%d)" -lt 20261215 ]; then echo "Pause jusqu'au 15/12"; exit 0; fi
+          python scripts/update_veille.py
       - name: Enregistrer la mise à jour
         id: save
         run: |
