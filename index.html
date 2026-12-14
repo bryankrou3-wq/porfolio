@@ -240,6 +240,18 @@ section+section{border-top:1px solid var(--border)}
 
 /* PROJETS */
 .projets-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.projets-sub{font-size:1rem;margin:1.6rem 0 .9rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.projets-majeurs{margin-bottom:.4rem}
+button.btn-pdf{font:inherit;cursor:pointer}
+.gsb-dialog{width:min(760px,calc(100% - 1.5rem));max-height:calc(100% - 2rem);overflow:auto;padding:2rem 1.6rem 1.6rem;background:#080b12;color:inherit;border:1px solid var(--border2);border-radius:18px}
+.gsb-dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(4px)}
+.gsb-dialog h2{margin:.2rem 0 1rem}
+.gsb-dialog h4{margin:1.3rem 0 .5rem;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.gsb-dialog p{margin:.5rem 0;line-height:1.6}
+.gsb-list{padding-left:1.2rem;line-height:1.6}
+.gsb-missions{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.gsb-mission{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1rem;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+
 .projet-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s}
 .projet-card:hover{border-color:var(--border2);transform:translateY(-5px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .projet-img{height:150px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;position:relative}
@@ -979,7 +991,33 @@ function badgeFallback(img){
 <section id="projets">
   <p class="section-label">Réalisations</p>
   <h2 class="section-title">Mes projets</h2>
-  <p class="section-desc">Projets réalisés en TP de formation. Les comptes rendus disponibles sont téléchargeables en PDF (LAMP, pfSense) ; les autres sont à venir.</p>
+  <p class="section-desc">Mes grands projets de BTS (GSB, Soccer 78) et les TP réalisés en formation. Les comptes rendus disponibles sont téléchargeables en PDF ; les autres sont à venir.</p>
+  <h3 class="projets-sub">Grands projets</h3>
+  <div class="projets-grid projets-majeurs">
+    <div class="projet-card reveal">
+      <div class="projet-img p1">GSB</div>
+      <div class="projet-body">
+        <h3>GSB — Galaxy Swiss Bourdin</h3>
+        <p>Projet fil rouge du BTS SIO : le laboratoire pharmaceutique GSB veut moderniser le suivi de ses 480 visiteurs médicaux et la gestion de leurs frais. Contexte, réalisations et comptes rendus des missions.</p>
+        <div class="projet-footer">
+          <div class="projet-tags"><span class="projet-tag">Contexte CERTA</span><span class="projet-tag">Missions</span></div>
+          <button type="button" class="btn-pdf" id="gsb-open">Voir le projet</button>
+        </div>
+      </div>
+    </div>
+    <div class="projet-card reveal" style="transition-delay:.09s">
+      <div class="projet-img p1">Soccer 78</div>
+      <div class="projet-body">
+        <h3>Soccer 78</h3>
+        <p>Deuxième grand projet de la formation. Présentation et comptes rendus à venir.</p>
+        <div class="projet-footer">
+          <div class="projet-tags"><span class="projet-tag">Projet</span></div>
+          <span class="btn-pdf" style="opacity:.55;cursor:default">Détails à venir</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <h3 class="projets-sub">Travaux pratiques</h3>
   <div class="projets-grid">
     <div class="projet-card reveal">
       <div class="projet-img p1">Serveur</div>
@@ -1115,6 +1153,26 @@ function badgeFallback(img){
   <p>Conçu par <strong>Bryan Krou</strong> · BTS SIO SISR · Lycée Jean Vilar, Plaisir</p>
 </footer>
 
+<dialog class="gsb-dialog" id="gsb-dialog" aria-labelledby="gsb-title">
+  <button type="button" class="veille-modal-close" id="gsb-close" aria-label="Fermer">×</button>
+  <p class="section-label">Grand projet</p>
+  <h2 id="gsb-title">GSB — Galaxy Swiss Bourdin</h2>
+  <h4>Contexte</h4>
+  <p>Galaxy Swiss Bourdin (GSB) est un laboratoire pharmaceutique né en 2009 de la fusion entre l’américain Galaxy, spécialisé dans les maladies virales, et le groupe européen Swiss Bourdin. Le siège européen est à Paris, le siège social à Philadelphie.</p>
+  <p>En France, GSB compte 480 visiteurs médicaux en métropole et 60 en outre-mer, répartis en 6 secteurs : Paris-Centre, Nord, Sud, Est, Ouest et DTOM. Chaque secteur a un responsable, des délégués régionaux et des visiteurs. La France a été choisie comme pays témoin pour améliorer le suivi de l’activité de visite.</p>
+  <h4>Besoins</h4>
+  <ul class="gsb-list">
+    <li>Uniformiser le suivi des visites entre les visiteurs sur le terrain et les services du siège parisien.</li>
+    <li>Une application web de gestion des comptes rendus de visite, avec des statistiques pour les services rédaction et labo-recherche.</li>
+    <li>Une application web de gestion des frais de déplacement, de restauration et d’hébergement des visiteurs.</li>
+  </ul>
+  <h4>Réalisations</h4>
+  <ul class="gsb-missions">
+        <li class="gsb-mission"><span>Mission 1</span><span class="btn-pdf" style="opacity:.55;cursor:default">Compte rendu à venir</span></li>
+        <li class="gsb-mission"><span>Mission 2</span><span class="btn-pdf" style="opacity:.55;cursor:default">Compte rendu à venir</span></li>
+        <li class="gsb-mission"><span>Mission 3</span><span class="btn-pdf" style="opacity:.55;cursor:default">Compte rendu à venir</span></li>
+  </ul>
+</dialog>
 <div class="veille-modal" id="veille-modal" hidden>
   <div class="veille-modal-box" role="dialog" aria-modal="true" aria-label="Mon arbre de veille Pearltrees">
     <button type="button" class="veille-modal-close" id="veille-close" aria-label="Fermer">×</button>
@@ -1485,5 +1543,12 @@ document.querySelectorAll('.hero-stats').forEach(el=>cObs.observe(el));
 })();
 </script>
 
+<script>
+(function(){var d=document.getElementById('gsb-dialog'),o=document.getElementById('gsb-open'),c=document.getElementById('gsb-close');
+if(!d||!o||!d.showModal)return;
+o.addEventListener('click',function(){d.showModal()});
+c.addEventListener('click',function(){d.close()});
+d.addEventListener('click',function(e){if(e.target===d)d.close()});})();
+</script>
 </body>
 </html>
