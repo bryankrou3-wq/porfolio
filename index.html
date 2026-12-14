@@ -248,6 +248,28 @@ button.btn-pdf{font:inherit;cursor:pointer}
 .gsb-dialog h2{margin:.2rem 0 1rem}
 .gsb-dialog h4{margin:1.3rem 0 .5rem;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .gsb-dialog p{margin:.5rem 0;line-height:1.6}
+.real-list{display:grid;gap:1rem}
+.real-card{display:grid;grid-template-columns:minmax(0,40%) 1fr;width:100%;padding:0;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;cursor:pointer;transition:border-color .3s,transform .3s}
+.real-card:hover,.real-card:focus-visible{border-color:var(--border2);transform:translateY(-2px)}
+.real-img{display:block;min-height:150px;background:#000}
+.real-img svg{display:block;width:100%;height:100%;object-fit:cover}
+.real-info{display:flex;flex-direction:column;gap:.55rem;padding:1.1rem 1.2rem}
+.real-tag{font-size:.8rem;color:var(--muted)}
+.real-title{font-size:1.1rem;font-weight:800;line-height:1.25}
+.real-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.real-chip{font-size:.75rem;padding:4px 10px;border:1px solid var(--border2);border-radius:9px}
+.real-detail{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.2rem 1.3rem 1.5rem}
+.real-head{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding-bottom:1rem;margin-bottom:1.2rem;border-bottom:1px solid var(--border)}
+.real-back{font:inherit;font-weight:600;color:inherit;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:10px;padding:.45rem .9rem;cursor:pointer}
+.real-crumb{color:var(--muted);font-size:.9rem}.real-crumb b{color:inherit}
+.real-h{font-size:1.45rem;line-height:1.25;margin:0}
+.real-sub{color:var(--muted);margin:.4rem 0 1.1rem}
+.real-box{border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;margin-bottom:1.2rem}
+.real-box h4,.real-h4{margin:1rem 0 .4rem;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.real-box h4:first-child{margin-top:0}
+.real-box p{margin:.45rem 0;line-height:1.6}
+.real-detail .projets-grid{margin-top:.4rem}
+@media(max-width:640px){.real-card{grid-template-columns:42% 1fr}.real-title{font-size:1rem}.real-img{min-height:130px}}
 .gsb-list{padding-left:1.2rem;line-height:1.6}
 .gsb-missions{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
 .gsb-mission{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1rem;border:1px solid var(--border);border-radius:12px;background:var(--card)}
@@ -990,34 +1012,66 @@ function badgeFallback(img){
 <!-- PROJETS -->
 <section id="projets">
   <p class="section-label">Réalisations</p>
-  <h2 class="section-title">Mes projets</h2>
-  <p class="section-desc">Mes grands projets de BTS (GSB, Soccer 78) et les TP réalisés en formation. Les comptes rendus disponibles sont téléchargeables en PDF ; les autres sont à venir.</p>
-  <h3 class="projets-sub">Grands projets</h3>
-  <div class="projets-grid projets-majeurs">
-    <div class="projet-card reveal">
-      <div class="projet-img p1">GSB</div>
-      <div class="projet-body">
-        <h3>GSB — Galaxy Swiss Bourdin</h3>
-        <p>Projet fil rouge du BTS SIO : le laboratoire pharmaceutique GSB veut moderniser le suivi de ses 480 visiteurs médicaux et la gestion de leurs frais. Contexte, réalisations et comptes rendus des missions.</p>
-        <div class="projet-footer">
-          <div class="projet-tags"><span class="projet-tag">Contexte CERTA</span><span class="projet-tag">Missions</span></div>
-          <button type="button" class="btn-pdf" id="gsb-open">Voir le projet</button>
-        </div>
-      </div>
-    </div>
-    <div class="projet-card reveal" style="transition-delay:.09s">
-      <div class="projet-img p1">Soccer 78</div>
-      <div class="projet-body">
-        <h3>Soccer 78</h3>
-        <p>Deuxième grand projet de la formation. Présentation et comptes rendus à venir.</p>
-        <div class="projet-footer">
-          <div class="projet-tags"><span class="projet-tag">Projet</span></div>
-          <span class="btn-pdf" style="opacity:.55;cursor:default">Détails à venir</span>
-        </div>
-      </div>
-    </div>
+  <h2 class="section-title">Mes réalisations</h2>
+  <p class="section-desc">Ateliers professionnels, TP et projets réalisés en BTS SIO SISR.</p>
+  <div class="real-list" id="real-list">
+    <button type="button" class="real-card reveal" data-real="real-soccer">
+      <span class="real-img"><svg viewBox="0 0 320 200" role="img" aria-label="Logo Soccer78"><rect width="320" height="200" fill="#05070c"/><path d="M0 120h320" stroke="#1d5bff" stroke-width="6"/><path d="M0 134h320" stroke="#1d5bff" stroke-width="2" opacity=".6"/><g transform="translate(160 78)"><circle r="44" fill="#fff"/><polygon points="0,-16 15,-5 9,13 -9,13 -15,-5" fill="#111"/><path d="M0-16V-44M15-5 41-14M9 13 25 36M-9 13-25 36M-15-5-41-14" stroke="#111" stroke-width="3"/></g><text x="160" y="178" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="40" font-style="italic" font-weight="900" fill="#fff">Soccer<tspan fill="#1d5bff">78</tspan></text></svg></span>
+      <span class="real-info"><span class="real-tag">01 · Soccer78</span><span class="real-title">Atelier professionnel — BTS 1<sup>re</sup> année</span><span class="real-chips"><span class="real-chip">2025-2026</span><span class="real-chip">3 missions</span></span></span>
+    </button>
+    <button type="button" class="real-card reveal" data-real="real-gsb">
+      <span class="real-img"><svg viewBox="0 0 320 200" role="img" aria-label="Laboratoire GSB"><rect width="320" height="200" fill="#f4f6fb"/><ellipse cx="160" cy="88" rx="92" ry="48" fill="#4f7cc4"/><ellipse cx="146" cy="72" rx="70" ry="22" fill="#fff" opacity=".25"/><text x="160" y="104" text-anchor="middle" font-family="Georgia,serif" font-size="56" font-style="italic" font-weight="700" fill="#fff">gsb</text><text x="160" y="168" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#4f7cc4">Laboratoire Galaxy Swiss Bourdin</text></svg></span>
+      <span class="real-info"><span class="real-tag">02 · GSB</span><span class="real-title">Atelier professionnel — BTS 2<sup>e</sup> année</span><span class="real-chips"><span class="real-chip">2026-2027</span><span class="real-chip">3 missions</span></span></span>
+    </button>
+    <button type="button" class="real-card reveal" data-real="real-tp">
+      <span class="real-img"><svg viewBox="0 0 320 200" role="img" aria-label="TP en formation"><rect width="320" height="200" fill="#070a10"/><rect x="50" y="36" width="220" height="128" rx="10" fill="#0d1320" stroke="#2b3a55"/><circle cx="68" cy="52" r="4" fill="#ff5f57"/><circle cx="82" cy="52" r="4" fill="#febc2e"/><circle cx="96" cy="52" r="4" fill="#28c840"/><text x="66" y="86" font-family="Consolas,monospace" font-size="14" fill="#3ddc84">$ sudo apt install lamp</text><text x="66" y="108" font-family="Consolas,monospace" font-size="14" fill="#9fb3d1">pfSense · AD · Wazuh</text><text x="66" y="130" font-family="Consolas,monospace" font-size="14" fill="#9fb3d1">Cisco · RAID · Zabbix</text><rect x="66" y="140" width="9" height="14" fill="#3ddc84"/></svg></span>
+      <span class="real-info"><span class="real-tag">03 · Formation</span><span class="real-title">TP et projets en formation</span><span class="real-chips"><span class="real-chip">2025-2026</span><span class="real-chip">6 réalisations</span></span></span>
+    </button>
   </div>
-  <h3 class="projets-sub">Travaux pratiques</h3>
+
+  <div class="real-detail" id="real-soccer" hidden>
+    <div class="real-head"><button type="button" class="real-back" data-real-back>← Retour</button><span class="real-crumb">Réalisations › <b>Soccer78</b></span></div>
+    <h3 class="real-h">Atelier professionnel — BTS 1<sup>re</sup> année (Soccer78)</h3>
+    <p class="real-sub">2025-2026 · contexte Soccer78 · 3 missions</p>
+    <div class="real-box">
+      <h4>Contexte</h4>
+      <p>Soccer78 est une association loi 1901 installée à Plaisir. Elle développe la pratique du football dans les Yvelines et accompagne les clubs du département dans l’organisation de leurs événements et la gestion de leurs activités.</p>
+      <h4>Objectif</h4>
+      <p>Depuis 2002, l’association fonctionnait avec un seul ordinateur. Elle s’est agrandie et s’installe dans de nouveaux locaux : son président refond tout le système d’information, avec 10 postes et 2 imprimantes.</p>
+      <h4>Les besoins, mission par mission</h4>
+      <ul class="gsb-list">
+        <li><b>Mission 1 :</b> installer les postes, les imprimantes et le réseau.</li>
+        <li><b>Mission 2 :</b> gérer les comptes, l’accès Internet, l’impression et l’accès des invités.</li>
+        <li><b>Mission 3 :</b> filtrer le web, synchroniser l’heure et suivre les demandes.</li>
+      </ul>
+    </div>
+    <h4 class="real-h4">Réalisations</h4>
+    <ul class="gsb-missions"><li class="gsb-mission"><span>Mission 1</span><span class="btn-pdf" style="opacity:.55;cursor:default">Compte rendu à venir</span></li><li class="gsb-mission"><span>Mission 2</span><span class="btn-pdf" style="opacity:.55;cursor:default">Compte rendu à venir</span></li><li class="gsb-mission"><span>Mission 3</span><span class="btn-pdf" style="opacity:.55;cursor:default">Compte rendu à venir</span></li></ul>
+  </div>
+
+  <div class="real-detail" id="real-gsb" hidden>
+    <div class="real-head"><button type="button" class="real-back" data-real-back>← Retour</button><span class="real-crumb">Réalisations › <b>GSB</b></span></div>
+    <h3 class="real-h">Atelier professionnel — BTS 2<sup>e</sup> année (GSB)</h3>
+    <p class="real-sub">2026-2027 · contexte Galaxy Swiss Bourdin · 3 missions</p>
+    <div class="real-box">
+      <h4>Contexte</h4>
+      <p>Galaxy Swiss Bourdin (GSB) est un laboratoire pharmaceutique né en 2009 de la fusion entre l’américain Galaxy, spécialisé dans les maladies virales, et le groupe européen Swiss Bourdin. Le siège européen est à Paris, le siège social à Philadelphie.</p>
+      <p>En France, GSB compte 480 visiteurs médicaux en métropole et 60 en outre-mer, répartis en 6 secteurs : Paris-Centre, Nord, Sud, Est, Ouest et DTOM. Chaque secteur a un responsable, des délégués régionaux et des visiteurs. La France a été choisie comme pays témoin pour améliorer le suivi de l’activité de visite.</p>
+      <h4>Besoins</h4>
+      <ul class="gsb-list">
+        <li>Uniformiser le suivi des visites entre les visiteurs sur le terrain et les services du siège parisien.</li>
+        <li>Une application web de gestion des comptes rendus de visite, avec des statistiques pour les services rédaction et labo-recherche.</li>
+        <li>Une application web de gestion des frais de déplacement, de restauration et d’hébergement des visiteurs.</li>
+      </ul>
+    </div>
+    <h4 class="real-h4">Réalisations</h4>
+    <ul class="gsb-missions"><li class="gsb-mission"><span>Mission 1</span><a class="btn-pdf" href="docs/gsb/cr-mission-1.pdf" download="CR_GSB_Mission_1_Bryan_Krou.pdf" target="_blank">Télécharger le CR</a></li><li class="gsb-mission"><span>Mission 2</span><a class="btn-pdf" href="docs/gsb/cr-mission-2.pdf" download="CR_GSB_Mission_2_Bryan_Krou.pdf" target="_blank">Télécharger le CR</a></li><li class="gsb-mission"><span>Mission 3</span><span class="btn-pdf" style="opacity:.55;cursor:default">Compte rendu à venir</span></li></ul>
+  </div>
+
+  <div class="real-detail" id="real-tp" hidden>
+    <div class="real-head"><button type="button" class="real-back" data-real-back>← Retour</button><span class="real-crumb">Réalisations › <b>TP et projets</b></span></div>
+    <h3 class="real-h">TP et projets en formation</h3>
+    <p class="real-sub">Comptes rendus téléchargeables en PDF quand ils sont disponibles.</p>
   <div class="projets-grid">
     <div class="projet-card reveal">
       <div class="projet-img p1">Serveur</div>
@@ -1084,6 +1138,7 @@ function badgeFallback(img){
         </div>
       </div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -1153,26 +1208,6 @@ function badgeFallback(img){
   <p>Conçu par <strong>Bryan Krou</strong> · BTS SIO SISR · Lycée Jean Vilar, Plaisir</p>
 </footer>
 
-<dialog class="gsb-dialog" id="gsb-dialog" aria-labelledby="gsb-title">
-  <button type="button" class="veille-modal-close" id="gsb-close" aria-label="Fermer">×</button>
-  <p class="section-label">Grand projet</p>
-  <h2 id="gsb-title">GSB — Galaxy Swiss Bourdin</h2>
-  <h4>Contexte</h4>
-  <p>Galaxy Swiss Bourdin (GSB) est un laboratoire pharmaceutique né en 2009 de la fusion entre l’américain Galaxy, spécialisé dans les maladies virales, et le groupe européen Swiss Bourdin. Le siège européen est à Paris, le siège social à Philadelphie.</p>
-  <p>En France, GSB compte 480 visiteurs médicaux en métropole et 60 en outre-mer, répartis en 6 secteurs : Paris-Centre, Nord, Sud, Est, Ouest et DTOM. Chaque secteur a un responsable, des délégués régionaux et des visiteurs. La France a été choisie comme pays témoin pour améliorer le suivi de l’activité de visite.</p>
-  <h4>Besoins</h4>
-  <ul class="gsb-list">
-    <li>Uniformiser le suivi des visites entre les visiteurs sur le terrain et les services du siège parisien.</li>
-    <li>Une application web de gestion des comptes rendus de visite, avec des statistiques pour les services rédaction et labo-recherche.</li>
-    <li>Une application web de gestion des frais de déplacement, de restauration et d’hébergement des visiteurs.</li>
-  </ul>
-  <h4>Réalisations</h4>
-  <ul class="gsb-missions">
-        <li class="gsb-mission"><span>Mission 1</span><a class="btn-pdf" href="docs/gsb/cr-mission-1.pdf" download="CR_GSB_Mission_1_Bryan_Krou.pdf" target="_blank">Télécharger le CR</a></li>
-        <li class="gsb-mission"><span>Mission 2</span><a class="btn-pdf" href="docs/gsb/cr-mission-2.pdf" download="CR_GSB_Mission_2_Bryan_Krou.pdf" target="_blank">Télécharger le CR</a></li>
-        <li class="gsb-mission"><span>Mission 3</span><span class="btn-pdf" style="opacity:.55;cursor:default">Compte rendu à venir</span></li>
-  </ul>
-</dialog>
 <div class="veille-modal" id="veille-modal" hidden>
   <div class="veille-modal-box" role="dialog" aria-modal="true" aria-label="Mon arbre de veille Pearltrees">
     <button type="button" class="veille-modal-close" id="veille-close" aria-label="Fermer">×</button>
@@ -1544,11 +1579,14 @@ document.querySelectorAll('.hero-stats').forEach(el=>cObs.observe(el));
 </script>
 
 <script>
-(function(){var d=document.getElementById('gsb-dialog'),o=document.getElementById('gsb-open'),c=document.getElementById('gsb-close');
-if(!d||!o||!d.showModal)return;
-o.addEventListener('click',function(){d.showModal()});
-c.addEventListener('click',function(){d.close()});
-d.addEventListener('click',function(e){if(e.target===d)d.close()});})();
+(function(){var list=document.getElementById('real-list');if(!list)return;
+var sec=document.getElementById('projets');
+function show(id){document.querySelectorAll('.real-detail').forEach(function(d){d.hidden=d.id!==id});list.hidden=!!id;
+ if(id){var d=document.getElementById(id);d.querySelectorAll('.reveal').forEach(function(e){e.classList.add('visible')});}
+ sec.scrollIntoView({behavior:'smooth',block:'start'});}
+document.querySelectorAll('[data-real]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-real'));history.replaceState(null,'','#'+b.getAttribute('data-real'))})});
+document.querySelectorAll('[data-real-back]').forEach(function(b){b.addEventListener('click',function(){show('');history.replaceState(null,'','#projets')})});
+var h=location.hash.slice(1);if(h.indexOf('real-')===0&&document.getElementById(h))show(h);})();
 </script>
 </body>
 </html>
